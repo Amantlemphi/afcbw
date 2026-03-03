@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin – AFC Botswana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo-icon logo-icon-sm">
+      <img src="css/images/logo.png" alt="Jesus The Light of The World" />
+    </div>
+    <h1>Admin Panel</h1>
+    <p>AFC Botswana Website</p>
+    <form onsubmit="doLogin(event)">
+      <div class="login-field">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="admin@afcobotswana.org" required />
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required />
+      </div>
+      <div id="loginError" class="login-error" style="display:none;">Incorrect email or password. Please try again.</div>
+      <button type="submit" class="admin-btn-primary">Login →</button>
+      <p style="text-align:center;margin-top:1rem;">
+        <a href="#" onclick="doForgotPassword()" style="font-size:.85rem;color:#7a8aaa;">Forgot password?</a>
+      </p>
+    </form>
+    <a href="index.html" class="login-back">← Back to website</a>
+  </div>
+</div>
+
+<!-- ADMIN PANEL (hidden until login) -->
+<div id="adminApp" class="admin-app" style="display:none;">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon logo-icon-sm">
+        <img src="css/images/logo1.png" alt="Jesus The Light of The World" />
+      </div>
+      <div>
+        <p style="font-weight:700;font-size:.9rem;color:#fff;margin:0;">AFC Admin</p>
+        <p style="font-size:.75rem;color:#8899aa;margin:0;">Botswana</p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="sidebar-link active" data-tab="dashboard">📊 Dashboard</a>
+      <a href="#" class="sidebar-link" data-tab="events">📅 Events</a>
+      <a href="#" class="sidebar-link" data-tab="content">✏️ Site Content</a>
+      <a href="#" class="sidebar-link" data-tab="registrations">👥 Registrations</a>
+      <a href="#" class="sidebar-link" data-tab="gallery">🖼️ Gallery</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank" class="sidebar-link" style="color:#8899aa;">🌐 View Site</a>
+      <a href="#" onclick="doLogout()" class="sidebar-link" style="color:#e05252;">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main Area -->
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h2 id="adminPageTitle">Dashboard</h2>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span id="adminDateTime" class="admin-datetime"></span>
+        <a href="index.html" target="_blank" class="admin-btn-secondary" style="font-size:.8rem;padding:.4rem .9rem;text-decoration:none;display:none;" id="topbarViewSite">🌐 View Site</a>
+        <button onclick="doLogout()" class="admin-btn-secondary" style="font-size:.8rem;padding:.4rem .9rem;color:#e05252;border-color:#fca5a5;display:none;" id="topbarLogout">🚪 Logout</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <div class="admin-tab-content active" id="tab-dashboard">
+      <div class="dash-stats">
+        <div class="stat-card">
+          <div class="stat-num" id="statEvents">0</div>
+          <div class="stat-label">Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statRegistrations">0</div>
+          <div class="stat-label">Registrations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Active Branches</div>
+        </div>
+      </div>
+      <div class="dash-info">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+          <button class="quick-btn" onclick="switchTab('events')">+ Add Event</button>
+          <button class="quick-btn" onclick="switchTab('content')">Edit Content</button>
+          <button class="quick-btn" onclick="switchTab('registrations')">View RSVPs</button>
+        </div>
+        <h3 style="margin-top:2rem;">Recent Events</h3>
+        <div id="dashRecentEvents"></div>
+      </div>
+    </div>
+
+    <!-- EVENTS TAB -->
+    <div class="admin-tab-content" id="tab-events">
+      <div class="admin-two-col">
+        <!-- Form -->
+        <div class="admin-card">
+          <h3 id="eventFormTitle">Add New Event</h3>
+          <input type="hidden" id="editingEventId" value="" />
+          <div class="aform-group">
+            <label>Event Name *</label>
+            <input type="text" id="evtName" placeholder="e.g. Annual Convention 2025" required />
+          </div>
+          <div class="aform-row">
+            <div class="aform-group">
+              <label>Date *</label>
+              <input type="date" id="evtDate" required />
+            </div>
+            <div class="aform-group">
+              <label>Time *</label>
+              <input type="time" id="evtTime" required />
+            </div>
+          </div>
+          <div class="aform-group">
+            <label>Location *</label>
+            <input type="text" id="evtLocation" placeholder="e.g. Gaborone Central Branch" required />
+          </div>
+          <div class="aform-group">
+            <label>Description</label>
+            <textarea id="evtDesc" rows="3" placeholder="Describe the event..."></textarea>
+          </div>
+          <div class="aform-group">
+            <label>Event Poster URL <span style="color:#8899aa;font-weight:400;">(optional)</span></label>
+            <input type="url" id="evtPoster" placeholder="https://..." />
+          </div>
+          <div style="display:flex;gap:.75rem;">
+            <button class="admin-btn-primary" onclick="saveEvent()">Save Event</button>
+            <button class="admin-btn-secondary" onclick="clearEventForm()">Clear</button>
+          </div>
+        </div>
+        <!-- List -->
+        <div class="admin-card">
+          <h3>All Events</h3>
+          <div id="adminEventsList">
+            <p class="empty-state">No events yet. Add your first event.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SITE CONTENT TAB -->
+    <div class="admin-tab-content" id="tab-content">
+      <div class="admin-card" style="max-width:680px;">
+        <h3>Edit Site Content</h3>
+        <div class="aform-group">
+          <label>Hero Title</label>
+          <input type="text" id="cfgHeroTitle" />
+        </div>
+        <div class="aform-group">
+          <label>Weekly Verse / Quote</label>
+          <textarea id="cfgWeeklyVerse" rows="3"></textarea>
+        </div>
+        <div class="aform-group">
+          <label>About Us Text</label>
+          <textarea id="cfgAboutText" rows="5"></textarea>
+        </div>
+        <div class="aform-row">
+          <div class="aform-group">
+            <label>Contact Email</label>
+            <input type="email" id="cfgEmail" />
+          </div>
+          <div class="aform-group">
+            <label>Contact Phone</label>
+            <input type="tel" id="cfgPhone" />
+          </div>
+        </div>
+        <button class="admin-btn-primary" onclick="saveContent()">Save All Changes</button>
+      </div>
+    </div>
+
+    <!-- REGISTRATIONS TAB -->
+    <div class="admin-tab-content" id="tab-registrations">
+      <div class="admin-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+          <h3 style="margin:0;">Event Registrations</h3>
+          <button class="admin-btn-secondary" onclick="exportRegistrations()">⬇ Export CSV</button>
+        </div>
+        <div class="reg-table-wrapper">
+          <div id="registrationsTable">
+            <p class="empty-state">No registrations yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY TAB -->
+    <div class="admin-tab-content" id="tab-gallery">
+      <div class="admin-card" style="max-width:680px;">
+        <h3>Manage Gallery</h3>
+        <p style="color:#8899aa;margin-bottom:1.5rem;">Add photo URLs to populate the gallery section on the website.</p>
+        <div class="aform-group">
+          <label>Photo URL</label>
+          <input type="url" id="galleryUrl" placeholder="https://..." />
+        </div>
+        <div class="aform-group">
+          <label>Caption</label>
+          <input type="text" id="galleryCaption" placeholder="e.g. Sunday Worship Service" />
+        </div>
+        <button class="admin-btn-primary" onclick="addGalleryPhoto()">Add Photo</button>
+        <div id="galleryAdminList" style="margin-top:2rem;"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <div class="mobile-tab-bar" id="mobileTabBar">
+    <div class="mobile-tab-bar-inner">
+      <button class="mobile-tab-btn active" onclick="switchTab('dashboard')">
+        <span class="tab-icon">📊</span>
+        <span class="tab-label">Home</span>
+      </button>
+      <button class="mobile-tab-btn" onclick="switchTab('events')">
+        <span class="tab-icon">📅</span>
+        <span class="tab-label">Events</span>
+      </button>
+      <button class="mobile-tab-btn" onclick="switchTab('content')">
+        <span class="tab-icon">✏️</span>
+        <span class="tab-label">Content</span>
+      </button>
+      <button class="mobile-tab-btn" onclick="switchTab('registrations')">
+        <span class="tab-icon">👥</span>
+        <span class="tab-label">RSVPs</span>
+      </button>
+      <button class="mobile-tab-btn" onclick="switchTab('gallery')">
+        <span class="tab-icon">🖼️</span>
+        <span class="tab-label">Gallery</span>
+      </button>
+    </div>
+  </div>
+
+</div><!-- /adminApp -->
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

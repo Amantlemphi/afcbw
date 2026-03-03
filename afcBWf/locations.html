@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branch Locations – AFCO Botswana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="logo-icon logo-icon-sm">
+        <img src="css/images/logo1.png" alt="Jesus The Light of The World" />
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand-name">Apostolic Faith Church</span>
+        <span class="brand-sub">Portland · Botswana</span>
+      </div>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="locations.html" class="active">Locations</a>
+      <a href="index.html#events">Events</a>
+      <a href="index.html#resources">Resources</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="section-label light">Find Us</div>
+    <h1 class="page-hero-title">Our Branches<br>Across Botswana</h1>
+    <p>We have active congregations in four cities. Find the one nearest to you.</p>
+  </div>
+</div>
+
+<!-- GEOLOCATION NOTICE -->
+<div class="geo-bar" id="geoBar">
+  <div class="container" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+    <button class="btn-gold" onclick="getUserLocation()">📍 Find Nearest Branch</button>
+    <p id="geoStatus" style="margin:0;font-size:.9rem;color:#ccc;">Click to use your location to find the closest branch.</p>
+  </div>
+</div>
+
+<!-- BRANCHES -->
+<section class="section section-light">
+  <div class="container">
+    <div class="branches-list" id="branchesList">
+
+      <!-- GREATER GABORONE -->
+      <div class="branch-block" id="branch-gaborone" data-lat="-24.68379308147856" data-lng="25.882944318902148">
+        <div class="branch-info">
+          <div class="branch-number">01</div>
+          <div class="branch-details">
+            <h2>Greater Gaborone <span class="branch-hq-badge">HQ</span></h2>
+            <div class="branch-meta-grid">
+              <div class="branch-meta-item">
+                <span class="meta-label">📍 Address</span>
+                <span>Plot 54021, Phase 4, Gaborone</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">📱 Phone</span>
+                <span>+267 75 222 415</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕐 Sunday Service</span>
+                <span>09:00 AM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕖 Midweek Prayer</span>
+                <span>Wednesday 18:00 PM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">👤 Pastor</span>
+                <span>To be updated</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🏘 Local Branches</span>
+                <span class="sub-branches">Mmopane · Lobatse · Molepolole · Moshupa · Sese</span>
+              </div>
+            </div>
+            <div class="branch-actions">
+              <a href="https://maps.google.com/?q=-24.68379308147856,25.882944318902148" target="_blank" class="btn-primary">Open in Maps</a>
+              <a href="index.html#contact" class="btn-outline-dark">Contact Branch</a>
+            </div>
+          </div>
+        </div>
+        <div class="branch-map">
+          <iframe
+            title="Greater Gaborone Branch"
+            src="https://maps.google.com/maps?q=-24.68379308147856,25.882944318902148&z=14&output=embed"
+            width="100%" height="300" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="branch-divider"></div>
+
+      <!-- FRANCISTOWN -->
+      <div class="branch-block" id="branch-francistown" data-lat="-21.202682234305854" data-lng="27.528505825300396">
+        <div class="branch-info">
+          <div class="branch-number">02</div>
+          <div class="branch-details">
+            <h2>Francistown</h2>
+            <div class="branch-meta-grid">
+              <div class="branch-meta-item">
+                <span class="meta-label">📍 Address</span>
+                <span>Opposite Mokaleng PS, Block 5, Francistown</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">📱 Phone</span>
+                <span>+267 71 111 111</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕐 Sunday Service</span>
+                <span>09:00 AM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕖 Friday Fellowship</span>
+                <span>Friday 18:00 PM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">👤 Pastor</span>
+                <span>To be updated</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🏘 Local Branches</span>
+                <span class="sub-branches">Tsamaya · Selebi Phikwe · Matsitama</span>
+              </div>
+            </div>
+            <div class="branch-actions">
+              <a href="https://maps.google.com/?q=-21.202682234305854,27.528505825300396" target="_blank" class="btn-primary">Open in Maps</a>
+              <a href="index.html#contact" class="btn-outline-dark">Contact Branch</a>
+            </div>
+          </div>
+        </div>
+        <div class="branch-map">
+          <iframe
+            title="Francistown Branch"
+            src="https://maps.google.com/maps?q=-21.202682234305854,27.528505825300396&z=14&output=embed"
+            width="100%" height="300" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="branch-divider"></div>
+
+      <!-- MAHALAPYE -->
+      <div class="branch-block" id="branch-mahalapye" data-lat="-23.10802487778767" data-lng="26.8338707232554">
+        <div class="branch-info">
+          <div class="branch-number">03</div>
+          <div class="branch-details">
+            <h2>Mahalapye</h2>
+            <div class="branch-meta-grid">
+              <div class="branch-meta-item">
+                <span class="meta-label">📍 Address</span>
+                <span>Mahalapye, Central District</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">📱 Phone</span>
+                <span>+267 71 111 111</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕐 Sunday Service</span>
+                <span>09:00 AM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕖 Midweek Meeting</span>
+                <span>Wednesday 18:00 PM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">👤 Pastor</span>
+                <span>To be updated</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🏘 Local Branches</span>
+                <span class="sub-branches">Palapye · Serowe · Mmutlane</span>
+              </div>
+            </div>
+            <div class="branch-actions">
+              <a href="https://maps.google.com/?q=-23.10802487778767,26.8338707232554" target="_blank" class="btn-primary">Open in Maps</a>
+              <a href="index.html#contact" class="btn-outline-dark">Contact Branch</a>
+            </div>
+          </div>
+        </div>
+        <div class="branch-map">
+          <iframe
+            title="Mahalapye Branch"
+            src="https://maps.google.com/maps?q=-23.10802487778767,26.8338707232554&z=14&output=embed"
+            width="100%" height="300" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="branch-divider"></div>
+
+      <!-- LETLHAKANE -->
+      <div class="branch-block" id="branch-letlhakane" data-lat="-21.421625800076445" data-lng="25.587385354283327">
+        <div class="branch-info">
+          <div class="branch-number">04</div>
+          <div class="branch-details">
+            <h2>Letlhakane</h2>
+            <div class="branch-meta-grid">
+              <div class="branch-meta-item">
+                <span class="meta-label">📍 Address</span>
+                <span>Behind Letlhakane PS, Letlhakane</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">📱 Phone</span>
+                <span>+267 71 111 111</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕐 Sunday Service</span>
+                <span>09:00 AM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🕖 Midweek Meeting</span>
+                <span>Wednesday 18:00 PM</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">👤 Pastor</span>
+                <span>To be updated</span>
+              </div>
+              <div class="branch-meta-item">
+                <span class="meta-label">🏘 Local Branches</span>
+                <span class="sub-branches">Mopipi · Rakops · Maun · Nata</span>
+              </div>
+            </div>
+            <div class="branch-actions">
+              <a href="https://maps.google.com/?q=-21.421625800076445,25.587385354283327" target="_blank" class="btn-primary">Open in Maps</a>
+              <a href="index.html#contact" class="btn-outline-dark">Contact Branch</a>
+            </div>
+          </div>
+        </div>
+        <div class="branch-map">
+          <iframe
+            title="Letlhakane Branch"
+            src="https://maps.google.com/maps?q=-21.421625800076445,25.587385354283327&z=14&output=embed"
+            width="100%" height="300" style="border:0;border-radius:8px;" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+    </div><!-- /branchesList -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="logo-icon logo-icon-sm">
+        <img src="css/images/logo1.png" alt="Jesus The Light of The World" />
+      </div>
+      <div>
+        <p class="footer-church-name">Apostolic Faith Church</p>
+        <p class="footer-sub">Portland, Oregon · Botswana Branch</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="locations.html">Locations</a>
+      <a href="index.html#events">Events</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2025 Apostolic Faith Church – Botswana. All rights reserved.</p>
+    <p class="footer-motto">✦ "Faith, Fellowship, Service" ✦</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script type="module" src="js/locations.js"></script>
+</body>
+</html>
